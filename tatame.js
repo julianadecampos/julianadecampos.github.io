@@ -1,10 +1,10 @@
 /* A trilha do tatame — the same flow world as the main page, drawn on a tatami floor.
    The belt is the path: one ribbon that changes colour at every graduation.
-   Graduations are BPMN intermediate events, the other moments are tasks, VOZ is the end event.
+   Graduations are BPMN intermediate events, 2023 is a timer event (the wait), the other moments are tasks, VOZ is the end event.
    As you walk, each portal takes the colour of the belt you were wearing. */
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { EN, STAGE_LABEL } from "./tatame-content.js";
+import { EN, STAGE_LABEL } from "./tatame-content.js?v=3";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -93,6 +93,14 @@ function portalGeo(type) {
   let shapes, cy, top;
   if (type === "task") { const o = rr(5, 3.4, .6); o.holes.push(rr(4.4, 2.8, .35, THREE.Path)); shapes = [o]; cy = 2.0; top = 1.7; }
   if (type === "event") { shapes = [ring(2.2, 1.98), ring(1.84, 1.62)]; cy = 2.5; top = 2.2; }   // intermediate event: double ring
+  if (type === "timer") {                                                                        // timer event: double ring, with the hour marks of a clock
+    shapes = [ring(2.2, 1.98), ring(1.84, 1.62)]; cy = 2.5; top = 2.2;
+    for (let i = 0; i < 12; i++) {
+      const a = i / 12 * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a), w = i % 3 ? .035 : .06, r0 = i % 3 ? 1.36 : 1.2, s = new THREE.Shape();
+      [[r0, -w], [1.54, -w], [1.54, w], [r0, w]].forEach(([r, o], k) => s[k ? "lineTo" : "moveTo"](ca * r - sa * o, sa * r + ca * o));
+      s.closePath(); shapes.push(s);
+    }
+  }
   if (type === "end") { shapes = [ring(2.2, 1.6)]; cy = 2.5; top = 2.2; }
   if (type === "start") { shapes = [ring(2.2, 1.96)]; cy = 2.5; top = 2.2; }
   const g = new THREE.ExtrudeGeometry(shapes, EXT); g.translate(0, 0, -.14);
@@ -151,7 +159,7 @@ function setLabel(s, text) {
 
 /* ================= the path: the belt itself ================= */
 /* every milestone sits on a straight run, so each portal is crossed head-on */
-const ROUTE = [[0, 12], [0, -26], [12, -26], [12, -60], [-4, -60], [-4, -94], [8, -94], [8, -128], [0, -128], [0, -141]];
+const ROUTE = [[0, 12], [0, -26], [12, -26], [12, -60], [-4, -60], [-4, -108], [8, -108], [8, -142], [0, -142], [0, -155]];
 const path = orthoPath(ROUTE.map(([x, z]) => V(x, z)), 3);
 const L = path.getLength();
 const SAMPLES = 3000, samples = path.getSpacedPoints(SAMPLES);
@@ -160,9 +168,10 @@ const sOf = (x, z) => { let b = 0, bd = Infinity; samples.forEach((p, i) => { co
 const NODES = [
   { type: "event", belt: "white", x: 0, z: -4 }, { type: "event", belt: "blue", x: 0, z: -18 },
   { type: "event", belt: "purple", x: 12, z: -36 }, { type: "task", belt: "purple", x: 12, z: -50 },
-  { type: "event", belt: "brown", x: -4, z: -70 }, { type: "event", belt: "black", x: -4, z: -84 },
-  { type: "task", belt: "black", x: 8, z: -104 }, { type: "task", belt: "black", x: 8, z: -118 },
-  { type: "end", belt: "black", x: 0, z: -141 }
+  { type: "event", belt: "brown", x: -4, z: -70 }, { type: "timer", belt: "brown", x: -4, z: -84 },   // 2023: the wait
+  { type: "event", belt: "black", x: -4, z: -98 },
+  { type: "task", belt: "black", x: 8, z: -118 }, { type: "task", belt: "black", x: 8, z: -132 },
+  { type: "end", belt: "black", x: 0, z: -155 }
 ];
 NODES.forEach(n => { n.s = sOf(n.x, n.z); });
 const beltAt = s => { let b = "none"; NODES.forEach(n => { if (s >= n.s - .01) b = n.belt; }); return b; };
@@ -256,7 +265,7 @@ function burstWave(on) {
   const rand = rng(2014), DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]], greyMat = new THREE.MeshBasicMaterial({ color: C.grey });
   const count = isSmall() ? 18 : 36;
   for (let k = 0, tries = 0; k < count && tries < 900; tries++) {
-    let x = Math.round((-46 + rand() * 96) / 2) * 2, z = Math.round((26 - rand() * 190) / 2) * 2;
+    let x = Math.round((-46 + rand() * 96) / 2) * 2, z = Math.round((26 - rand() * 204) / 2) * 2;
     if (near(x, z, 6)) continue;
     const pts = [V(x, z)]; let dir = DIRS[Math.floor(rand() * 4)], ok = true;
     for (let s = 0, segs = 2 + Math.floor(rand() * 3); s < segs && ok; s++) {
@@ -280,7 +289,7 @@ function burstWave(on) {
 const stages = $$("section[data-stage]");
 const STATES = NODES.map(n => ({ s: n.s - (n.type === "end" ? 9 : 8), h: 1.8, ahead: 7, ly: 2.2 }));
 const GROUND = { s: Math.max(0, sOf(0, 8) - 6), h: 1.8, ahead: 7, ly: 2.2 };
-const AERIAL = { pos: new THREE.Vector3(-14, 78, 30), look: new THREE.Vector3(2, 0, -72), near: 90, far: 360 };
+const AERIAL = { pos: new THREE.Vector3(-14, 78, 30), look: new THREE.Vector3(2, 0, -78), near: 90, far: 375 };
 const PATHFOG = { near: 14, far: 75 };
 const want = { air: 1, ...GROUND }, cur = { air: 1, ...GROUND };
 const mix = (a, b, q) => ({ s: lerp(a.s, b.s, q), h: lerp(a.h, b.h, q), ahead: lerp(a.ahead, b.ahead, q), ly: lerp(a.ly, b.ly, q) });
