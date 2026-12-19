@@ -19,10 +19,11 @@ export const LOGO = {
 };
 /* marks that are not in Simple Icons: the official icon published by each tool or institution */
 export const IMG = { rovo: "rovo.svg", fluig: "fluig.png", nblm: "nblm.png", bizagi: "bizagi.png", futurelaw: "futurelaw.png", ufv: "ufv.png",
-  tcu: "tcu.png", trybe: "trybe.png", enap: "enap.svg", fgv: "fgv.png", oab: "oab.png", pucrs: "pucrs.png" };
+  tcu: "tcu.png", trybe: "trybe.png", enap: "enap.svg", fgv: "fgv.png", oab: "oab.png", pucrs: "pucrs.png",
+  antigravity: "antigravity.png", harvey: "harvey.png" };
 
 export const TOOL_MARK = { jira: "jira", rovo: "rovo", fluig: "fluig", totvs: "totvs", gws: "google", nblm: "nblm", bizagi: "bizagi",
-  claude: "claude", ccode: "claude", cowork: "claude", gemini: "googlegemini", gpt: "openai", github: "github", web: "code" };
+  claude: "claude", ccode: "claude", cowork: "claude", gemini: "googlegemini", gpt: "openai", github: "github", antigravity: "antigravity", web: "code" };
 
 export const EN = {
   skip: "Skip straight to the facts",
@@ -205,6 +206,7 @@ export const ROLE = {
     gpt: "Assistente de IA da OpenAI para conversa, escrita, análise e pesquisa.",
     ccode: "Ferramenta de programação com IA da Anthropic: lê, escreve e executa código a partir do terminal ou do editor.",
     github: "Plataforma de hospedagem de código com controle de versão (Git), colaboração e publicação de sites.",
+    antigravity: "Plataforma de desenvolvimento com agentes do Google: um editor de código em que agentes de IA planejam, escrevem e testam código, sob supervisão.",
     web: "Linguagens de marcação: o HTML estrutura páginas da web; o Markdown formata texto de modo simples e legível."
   },
   en: {
@@ -221,6 +223,7 @@ export const ROLE = {
     gpt: "OpenAI's AI assistant for conversation, writing, analysis and research.",
     ccode: "Anthropic's AI coding tool: it reads, writes and runs code from the terminal or the editor.",
     github: "A code hosting platform with version control (Git), collaboration and website publishing.",
+    antigravity: "Google's agentic development platform: a code editor where AI agents plan, write and test code, under supervision.",
     web: "Markup languages: HTML structures web pages; Markdown formats text in a simple, readable way."
   }
 };
@@ -229,15 +232,16 @@ export const TOOLS = [
   ["info", "fluig", "Fluig"], ["info", "totvs", "RM Totvs"], ["info", "gws", "Google Workspace"], ["info", "nblm", "Gemini Notebook"],
   ["proc", "bizagi", "Bizagi · BPMN"],
   ["ai", "claude", "Claude"], ["ai", "cowork", "Claude Cowork"], ["ai", "gemini", "Gemini Enterprise"], ["ai", "gpt", "ChatGPT"],
-  ["build", "ccode", "Claude Code"], ["build", "github", "GitHub"], ["build", "web", "HTML · Markdown"]
+  ["build", "ccode", "Claude Code"], ["build", "github", "GitHub"], ["build", "antigravity", "Antigravity"], ["build", "web", "HTML · Markdown"]
 ];
 
 export const CERTS = {
   tech: [
-    { iss: "Anthropic", m: "anthropic", tools: "claude ccode cowork", y: "2026", url: "https://verify.skilljar.com/c/wa9unusx3gei", t: { pt: "Introduction to Claude Cowork · Claude 101 · Fluência em IA", en: "Introduction to Claude Cowork · Claude 101 · AI Fluency" } },
+    { iss: "Anthropic", m: "anthropic", tools: "claude ccode cowork", y: "2026", url: "https://verify.skilljar.com/c/wa9unusx3gei", t: { pt: "Introduction to Claude Cowork · Claude 101 · Claude Code 101 · Fluência em IA", en: "Introduction to Claude Cowork · Claude 101 · Claude Code 101 · AI Fluency" } },
     { iss: "Atlassian", m: "atlassian", tools: "jira rovo", y: "2026", url: "https://cp.certmetrics.com/atlassian/en/public/verify/credential", t: "Credentialed in JSM Fundamentals with AI" },
     { iss: "Google", m: "google", tools: "gemini nblm gws", y: "2026", url: "https://www.skills.google/public_profiles/1e2ddac1-0683-48f5-b39d-eb84114a8077", t: { pt: "AI Boost Bites · Gemini, NotebookLM e Workspace", en: "AI Boost Bites · Gemini, NotebookLM and Workspace" } },
     { iss: "Future Law", m: "futurelaw", tools: "claude gpt", y: "2026", url: "https://future-s-school-5d1d.thinkific.com/certificates/jtlcktzuts", t: "Agentes e Assistentes de IA no Jurídico: Claude, GPT e Ecossistema" },
+    { iss: "Harvey", m: "harvey", tools: "ai", y: "2026", t: "Legal Engineer" },
     { iss: "UFV", m: "ufv", tools: "bizagi", y: "2026", t: "Modelagem de processos com o Bizagi" },
     { iss: "ISC · TCU", m: "tcu", tools: "gpt", y: "2026", t: "Engenharia de Prompt para ChatGPT" },
     { iss: "Trybe", m: "trybe", tools: "ai", y: "2024", t: "IA Generativa Aplicada ao Direito" },
