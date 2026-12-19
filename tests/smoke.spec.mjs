@@ -34,8 +34,8 @@ for (const p of PAGES) {
 
 test("main page: tools, certifications, email and no horizontal scroll", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#eco .tool-b")).toHaveCount(14);
-  await expect(page.locator("#techCerts .cert")).toHaveCount(8);
+  await expect(page.locator("#eco .tool-b")).toHaveCount(15);
+  await expect(page.locator("#techCerts .cert")).toHaveCount(9);
   await expect(page.locator("#lawCerts .cert")).toHaveCount(5);
   await expect(page.locator(".mail-line .em")).toHaveText(/@/);              // assembled at runtime (the served HTML is checked below)
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
